@@ -85,9 +85,9 @@ export function MobileSideNav({ genres = [] }: { genres?: { id: string | number;
 		<Box sx={{ width: 280, p: 3 }}>
 			<Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 3 }}>
 				<Clapperboard size={24} />
-				<Typography variant="h6" fontWeight="bold">
-					Genres
-				</Typography>
+				<Typography variant="h6" component="div" sx={{ fontWeight: 'bold' }}>
+  Genres
+</Typography>
 			</Box>
 			<Divider sx={{ mb: 2 }} />
 			<List disablePadding>
