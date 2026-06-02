@@ -37,7 +37,7 @@ export default async function SearchPage({
 
 	return (
 		<div>
-			<h2 className="py-4 mb-4 border-b text-xl font-bold">
+			<h2 className="py-2 mb-4 border-b text-xl font-bold">
 				Search: {query || "Type a movie name"}
 			</h2>
 
@@ -45,7 +45,7 @@ export default async function SearchPage({
 				<p className="text-muted-foreground">No movies found.</p>
 			) : null}
 
-			<div className="flex flex-wrap gap-3">
+			<div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-6">
 				{movies.map(movie => (
 					<Movie
 						key={movie.id}

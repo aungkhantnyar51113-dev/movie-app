@@ -46,30 +46,32 @@ export default async function Home() {
 	const playing = await fetchNowPlaying();
 
 	return (
-		<div>
-			<h2 className="py-4 mb-4 border-b text-xl font-bold">Now Playing</h2>
-			<div className="flex flex-wrap gap-3">
-				{playing.map(movie => {
-					return (
+		<div className="space-y-8">
+			<section>
+				<h2 className="py-2 mb-4 border-b text-xl font-bold flex items-center justify-between">
+					<span>Now Playing</span>
+				</h2>
+				<div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-6">
+					{playing.map(movie => (
 						<Movie
 							key={movie.id}
 							movie={movie}
 						/>
-					);
-				})}
-			</div>
+					))}
+				</div>
+			</section>
 
-			<h2 className="py-4 mb-4 border-b text-xl font-bold">Popular</h2>
-			<div className="flex flex-wrap gap-3">
-				{popular.map(movie => {
-					return (
+			<section>
+				<h2 className="py-2 mb-4 border-b text-xl font-bold">Popular</h2>
+				<div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-6">
+					{popular.map(movie => (
 						<Movie
 							key={movie.id}
 							movie={movie}
 						/>
-					);
-				})}
-			</div>
+					))}
+				</div>
+			</section>
 		</div>
 	);
 }

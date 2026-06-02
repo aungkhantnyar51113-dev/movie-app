@@ -1,7 +1,7 @@
 import { MovieType } from "@/types/global";
 import Link from "next/link";
 
-const url = "http://image.tmdb.org/t/p/w185";
+const url = "https://image.tmdb.org/t/p/w500";
 
 export default function Movie({ movie }: { movie: MovieType }) {
 	const year = movie.release_date?.split("-")[0] ?? "Unknown";
@@ -10,16 +10,16 @@ export default function Movie({ movie }: { movie: MovieType }) {
 		: "https://placehold.co/185x278?text=No+Poster";
 
 	return (
-		<div className="w-46 text-center">
+		<div className="w-[140px] sm:w-46 text-center">
 			<Link href={`/view/${movie.id}`}>
 				<img
-					className="hover:scale-105 transition-all"
+					className="w-full h-auto hover:scale-105 transition-all rounded-lg"
 					src={poster}
 					alt={movie.title}
 				/>
 			</Link>
-			<h3 className="font-bold mt-2">{movie.title}</h3>
-			<div>{year}</div>
+			<h3 className="font-bold mt-2 text-sm sm:text-base line-clamp-1">{movie.title}</h3>
+			<div className="text-xs sm:text-sm text-muted-foreground">{year}</div>
 		</div>
 	);
 }

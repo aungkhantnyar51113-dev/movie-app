@@ -35,10 +35,10 @@ export default async function Genre({
 
 	return (
 		<div>
-			<h2 className="py-4 mb-4 border-b text-xl font-bold">
+			<h2 className="py-2 mb-4 border-b text-xl font-bold">
 				{name}
 			</h2>
-			<div className="flex flex-wrap gap-3">
+			<div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-6">
 				{movies.map(movie => {
 					return (
 						<Movie
